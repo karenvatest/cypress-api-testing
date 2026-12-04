@@ -65,4 +65,53 @@ describe('API Testing', () =>{
             expect(response.body.email).to.be.a('string').and.not.be.empty;
         });
     });
+    it('TC-05 — Should update a user successfully using PUT', () => {
+        cy.request({
+            method: 'PUT',
+            url: 'https://jsonplaceholder.typicode.com/users/1',
+            body: {
+                id: 1,
+                name: 'Ale Automation',
+                username: 'ale_auto',
+                email: 'ale.auto@test.com'
+            }
+        }).then((response) => {
+            expect(response.status).to.equal(200);
+            expect(response.body.id).to.equal(1);
+            expect(response.body.name).to.equal('Ale Automation');
+            expect(response.body.username).to.equal('ale_auto');
+            expect(response.body.email).to.equal('ale.auto@test.com');
+        });
+    });
+
+    it('TC-06 — Should update user email successfully using PATCH', () => {
+        cy.request({
+            method: 'PATCH',
+            url: 'https://jsonplaceholder.typicode.com/users/1',
+            body: {
+                email: 'new.email@test.com'
+            }
+        }).then((response) =>{
+            expect(response.status).to.equal(200);
+            expect(response.body.id).to.equal(1);
+            expect(response.body.email).to.equal('new.email@test.com');
+            expect(response.body.email).to.be.a('string').and.not.be.empty;
+        });
+
+    });
+    it('TC-07 Should update user phone successfully using PATCH', () => {
+        cy.request({
+            method: 'PATCH',
+            url: 'https://jsonplaceholder.typicode.com/users/2',
+            body: {
+                phone: '555-123-4567'
+            }
+        }).then((response) => {
+            expect(response.status).to.equal(200);
+            expect(response.body.id).to.equal(2);
+            expect(response.body.phone).to.equal('555-123-4567');
+            expect(response.body.phone).to.be.a('string').and.not.be.empty;
+            expect(response.body.name).to.be.a('string').and.not.be.empty;
+        });
+    });
 });
