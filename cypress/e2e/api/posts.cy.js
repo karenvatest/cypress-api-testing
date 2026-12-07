@@ -114,4 +114,20 @@ describe('API Testing', () =>{
             expect(response.body.name).to.be.a('string').and.not.be.empty;
         });
     });
+    it('TC-08 - Should delete a post successfully', () =>{
+        cy.request({
+            method: 'DELETE',
+            url: 'https://jsonplaceholder.typicode.com/posts/1'
+        }).then((response) => {
+            expect(response.status).to.equal(200);
+        })
+    });
+    it('TC-09 - Should delete a user successfully', () =>{
+        cy.request({
+            method: 'DELETE',
+            url: 'https://jsonplaceholder.typicode.com/users/2'
+        }).then((response) => {
+            expect(response.status).to.equal(200);
+        });
+    });
 });
