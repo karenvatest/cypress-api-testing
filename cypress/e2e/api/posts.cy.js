@@ -150,4 +150,37 @@ describe('API Testing', () =>{
             expect(response.body).to.be.empty;
         })
     });
+    it('TC-12 — Should validate user data types', () => {
+        cy.request({
+            method: 'GET',
+            url: 'https://jsonplaceholder.typicode.com/users/1'
+        }).then((response) => {
+            expect(response.status).to.equal(200);
+
+            expect(response.body.id).to.be.a('number');
+            expect(response.body.name).to.be.a('string');
+            expect(response.body.email).to.be.a('string');
+
+            expect(response.body.address).to.be.an('object');
+            expect(response.body.address.city).to.be.a('string');
+        });
+    });
+    it('TC-13 - Should validate user data types and structure', () => {
+        cy.request({
+            method: 'GET', 
+            url: 'https://jsonplaceholder.typicode.com/users/2'
+        }).then((response) => {
+            expect(response.status).to.equal(200);
+
+            expect(response.body).to.be.an('object');
+            expect(response.body.id).to.be.a('number');
+            expect(response.body.name).to.be.a('string');
+            expect(response.body.username).to.be.a('string');
+            expect(response.body.email).to.be.a('string').and.not.be.empty;
+            expect(response.body.address).to.be.an('object');
+            expect(response.body.address.city).to.be.a('string');
+            expect(response.body.company).to.be.an('object');
+            expect(response.body.company.name).to.be.a('string');
+        });
+    });
 });
