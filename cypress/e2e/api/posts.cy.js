@@ -130,4 +130,24 @@ describe('API Testing', () =>{
             expect(response.status).to.equal(200);
         });
     });
+    it('TC-10 — Should return 404 for a non-existent post', () =>{
+        cy.request({
+            method: 'GET',
+            url: 'https://jsonplaceholder.typicode.com/posts/9999',
+            failOnStatusCode: false
+        }).then((response)=>{
+            expect(response.status).to.equal(404);
+            expect(response.body).to.be.empty;
+        });
+    });
+    it('TC-11 — Should return 404 for a non-existent user.', () => {
+        cy.request({
+            method: 'GET',
+            url: 'https://jsonplaceholder.typicode.com/users/9999',
+            failOnStatusCode: false
+        }).then((response) => {
+            expect(response.status).to.equal(404);
+            expect(response.body).to.be.empty;
+        })
+    });
 });
