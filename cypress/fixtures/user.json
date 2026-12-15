@@ -1,0 +1,26 @@
+{
+  "validUser": {
+    "firstName": "Ale",
+    "lastName": "QA",
+    "username": "ale.qa",
+    "email": "ale.qa@test.com",
+    "role": "engineer",
+    "status": "invited"
+  },
+  "invalidUser": {
+    "firstName": "Ale",
+    "lastName": "QA",
+    "username": "ale.invalid",
+    "email": "correo-invalido",
+    "role": "engineer",
+    "status": "invited"
+  },
+  "newUserData": {
+    "firstName": "Alejandro",
+    "lastName": "QA Updated",
+    "username": "ale.updated",
+    "email": "ale.updated@test.com",
+    "role": "engineer",
+    "status": "active"
+    }
+}
