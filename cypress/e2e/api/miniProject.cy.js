@@ -39,7 +39,7 @@ describe('API Testing - QA Automation Labs | Users', () => {
             });
         });
     });
-    it('TC-02 - Should GET user by ID', () => {
+    it('TC-02 - Should get user by ID', () => {
         cy.request({
             method: 'GET',
             url: `${baseUrl}/users/1`
@@ -101,16 +101,32 @@ describe('API Testing - QA Automation Labs | Users', () => {
         });
 
     });
-    it('TC-06 - Should update an existing user', () => {
-
+    it('TC-06 - Should reject user creation without required firstName', () =>{
+        cy.request({
+            method: 'POST',
+            url: `${baseUrl}/users`,
+            body: {
+                lastName: 'QA',
+                username: 'missing.first',
+                email: 'missing.first@test.com',
+                role: 'engineer',
+                status: 'invited'
+            },
+            failOnStatusCode: false
+        }).then((response) => {
+            expect(response.status).to.equal(422);
+            expect(response.body.error.code).to.equal('VALIDATION_ERROR');
+            expect(response.body.error.details[0].field).to.equal('firstName');
+            expect(response.body.error.details[0].message).to.equal('firstName is required');
+        });
+    });  
+    it('TC-07 - Should update an existing user', () => {
         cy.fixture('user').then((userData) => {
             cy.request({
                 method: 'PUT',
                 url: `${baseUrl}/users/2`,
                 body: userData.newUserData
             }).then((response) => {
-                cy.log('Status:', response.status);
-                cy.log('Response:', JSON.stringify(response.body));
                 expect(response.status).to.equal(200);
                 expect(response.body).to.be.an('object');
                 expect(response.body.data).to.be.an('object');
@@ -123,10 +139,22 @@ describe('API Testing - QA Automation Labs | Users', () => {
                 expect(response.body.data.status).to.equal(userData.newUserData.status);
             });
         });
-
     });
-    it('TC-07 - Should partially update an existing user', () => {
-
+    it('TC-08 - Should return 404 when updating a non-existent user', () => {
+        cy.fixture('user').then((userData) => {
+            cy.request({
+                method: 'PUT',
+                url: `${baseUrl}/users/9999`,
+                body: userData.newUserData, 
+                failOnStatusCode: false
+            }).then((response) => {
+                expect(response.status).to.equal(404);
+                expect(response.body.error.message).to.equal('Cannot update: id 9999 was not found.');
+                expect(response.body.error.code).to.equal('NOT_FOUND');
+            });
+        });
+    });
+    it('TC-09 - Should partially update an existing user', () => {
         cy.request({
             method: 'GET',
             url: `${baseUrl}/users/2`
@@ -152,7 +180,19 @@ describe('API Testing - QA Automation Labs | Users', () => {
             });
         });
     });
-    it('TC-08 - Should delete an existing user', () => {
+    it('TC-10 - Should reject PATCH with invalid data', () => {
+        cy.request({
+            method: 'PATCH',
+            url: `${baseUrl}/users/2`,
+            body: {
+               "email": "correo-invalido" 
+            },
+            failOnStatusCode: false
+        }).then((response) =>{
+            expect(response.status).to.equal(422);
+        });
+    });
+    it('TC-11 - Should delete an existing user', () => {
         cy.request({
             method: 'DELETE',
             url: `${baseUrl}/users/2`
@@ -161,4 +201,17 @@ describe('API Testing - QA Automation Labs | Users', () => {
             expect(response.body).to.be.empty;
         });
     });
+    it('TC-12 - Should return 404 when deleting a non-existent user', () => {
+        cy.request({
+            method: 'DELETE',
+            url: `${baseUrl}/users/9999`,
+            failOnStatusCode: false
+        }).then((response) =>{
+            expect(response.body.error.code).to.equal('NOT_FOUND');
+            expect(response.status).to.equal(404);
+            expect(response.body).to.be.an('object');
+            expect(response.body.error.message).to.equal('Cannot delete: id 9999 was not found.');
+        });
+    });
+
 });
