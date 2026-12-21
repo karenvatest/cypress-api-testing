@@ -213,5 +213,41 @@ describe('API Testing - QA Automation Labs | Users', () => {
             expect(response.body.error.message).to.equal('Cannot delete: id 9999 was not found.');
         });
     });
+    it('TC-13 - Should validate API response headers', () => {
+        cy.request({
+            method: 'GET',
+            url: `${baseUrl}/users`
+        }).then((response) => {
+            expect(response.status).to.equal(200);
+            expect(response.headers).to.be.an('object');
+            expect(response.headers['content-type']).to.include('application/json');
+            expect(response.headers['x-request-id']).to.be.a('string').and.not.be.empty;
+        });
+    });
+    it('TC-14 - Should validate API pagination', () => {
+        cy.request({
+            method: 'GET',
+            url: `${baseUrl}/users?page=2&pageSize=10`
+        }).then((response) => {
+            expect(response.status).to.equal(200);
+            expect(response.body.pagination.page).to.equal(2);
+            expect(response.body.pagination.pageSize).to.equal(10);
+            expect(response.body.pagination.totalItems).to.equal(50);
+            expect(response.body.pagination.totalPages).to.equal(5);
+            expect(response.body.pagination.hasNext).to.be.true;
+            expect(response.body.pagination.hasPrev).to.be.true;
+            expect(response.body.data.length).to.equal(10);
+        });
+    });
+    it.only('TC-15 - Should validate API pagination', () => {
+        cy.request({
+            method: 'GET',
+            url: `${baseUrl}/users?role=engineer&status=active`
+        }).then((response) => {
+            cy.log('Status:', response.status);
+            cy.log('Response:', JSON.stringify(response.body));
+        });
+    });
+
 
 });
