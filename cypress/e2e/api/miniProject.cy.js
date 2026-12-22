@@ -255,7 +255,7 @@ describe('API Testing - QA Automation Labs | Users', () => {
             expect(response.body.meta.responseTimeMs).to.be.lessThan(2000);
         });
     });
-    it.only('TC-16 - Should retrieve users using a custom command', () => {
+    it('TC-16 - Should retrieve users using a custom command', () => {
         cy.getUsers().then((response) => {
             expect(response.status).to.equal(200);
             expect(response.body.data).to.be.an('array');
