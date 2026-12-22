@@ -239,15 +239,28 @@ describe('API Testing - QA Automation Labs | Users', () => {
             expect(response.body.data.length).to.equal(10);
         });
     });
-    it.only('TC-15 - Should validate API pagination', () => {
+    it('TC-15 - Should validate API response time', () => {
         cy.request({
             method: 'GET',
-            url: `${baseUrl}/users?role=engineer&status=active`
+            url: `${baseUrl}/users`
         }).then((response) => {
-            cy.log('Status:', response.status);
-            cy.log('Response:', JSON.stringify(response.body));
+            expect(response.status).to.equal(200);
+
+            // Validate response duration
+            expect(response.duration).to.be.a('number');
+            expect(response.duration).to.be.lessThan(2000);
+
+            // Validate server response time
+            expect(response.body.meta.responseTimeMs).to.be.a('number');
+            expect(response.body.meta.responseTimeMs).to.be.lessThan(2000);
         });
     });
-
+    it('TC-16 - Should retrieve users using a custom command', () => {
+        cy.getUsers().then((response) => {
+            expect(response.status).to.equal(200);
+            expect(response.body.data).to.be.an('array');
+            expect(response.body.data).to.have.length(10);
+        });
+    });
 
 });
