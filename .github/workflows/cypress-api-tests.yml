@@ -27,3 +27,16 @@ jobs:
             
             - name: Run Cypress API tests
               run: npx cypress run --spec "cypress/e2e/api/miniProject.cy.js"
+
+            - name: Generate HTML report
+              if: always()
+              run: npx marge cypress/reports/mochawesome.json --reportDir cypress/reports/html --reportFilename api-test-report
+            
+            - name: Upload Mochawesome report
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                name: cypress-api-test-report
+                path: cypress/reports/
+                if-no-files-found: warn
+                retention-days: 7
