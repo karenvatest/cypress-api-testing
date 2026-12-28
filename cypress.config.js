@@ -9,8 +9,10 @@ module.exports = defineConfig({
     html: false,
     json: true
   },
+  expose: {
+    apiUrl: 'https://api.qaautomationlabs.com/v1'
+  },
   e2e: {
-    baseUrl: 'https://api.qaautomationlabs.com/v1',
     setupNodeEvents(on, config) {
       // implement node event listeners here
     },

@@ -1,10 +1,10 @@
 describe('API Testing - QA Automation Labs | Users', () => {
-    const baseUrl = 'https://api.qaautomationlabs.com/v1';
+    const apiUrl = Cypress.expose('apiUrl');
 
     it('TC-01 - Should retrive users successfully', () => {
         cy.request({
             method: 'GET',
-            url: `${baseUrl}/users`
+            url: `${apiUrl}/users`
         }).then((response) => {
             expect(response.status).to.equal(200);
             // Validate principal structure
@@ -42,7 +42,7 @@ describe('API Testing - QA Automation Labs | Users', () => {
     it('TC-02 - Should get user by ID', () => {
         cy.request({
             method: 'GET',
-            url: `${baseUrl}/users/1`
+            url: `${apiUrl}/users/1`
         }).then((response) =>{
             expect(response.status).to.equal(200);
             expect(response.body).to.be.an('object');
@@ -57,7 +57,7 @@ describe('API Testing - QA Automation Labs | Users', () => {
     it('TC-03 - Should return 404 when user does not exist', () => {
         cy.request({
             method: 'GET',
-            url: `${baseUrl}/users/9999`,
+            url: `${apiUrl}/users/9999`,
             failOnStatusCode: false
         }).then((response) => {
             expect(response.status).to.equal(404);
@@ -70,7 +70,7 @@ describe('API Testing - QA Automation Labs | Users', () => {
         cy.fixture('user').then((userData) => {
             cy.request({
                 method: 'POST',
-                url: `${baseUrl}/users`,
+                url: `${apiUrl}/users`,
                 body: userData.validUser
             }).then((response) => {
                 expect(response.status).to.equal(201);
@@ -91,7 +91,7 @@ describe('API Testing - QA Automation Labs | Users', () => {
         cy.fixture('user').then((userData) => {
             cy.request({
                 method: 'POST',
-                url: `${baseUrl}/users`,
+                url: `${apiUrl}/users`,
                 body: userData.invalidUser,
                 failOnStatusCode: false
             }).then((response) => {
@@ -104,7 +104,7 @@ describe('API Testing - QA Automation Labs | Users', () => {
     it('TC-06 - Should reject user creation without required firstName', () =>{
         cy.request({
             method: 'POST',
-            url: `${baseUrl}/users`,
+            url: `${apiUrl}/users`,
             body: {
                 lastName: 'QA',
                 username: 'missing.first',
@@ -124,7 +124,7 @@ describe('API Testing - QA Automation Labs | Users', () => {
         cy.fixture('user').then((userData) => {
             cy.request({
                 method: 'PUT',
-                url: `${baseUrl}/users/2`,
+                url: `${apiUrl}/users/2`,
                 body: userData.newUserData
             }).then((response) => {
                 expect(response.status).to.equal(200);
@@ -144,7 +144,7 @@ describe('API Testing - QA Automation Labs | Users', () => {
         cy.fixture('user').then((userData) => {
             cy.request({
                 method: 'PUT',
-                url: `${baseUrl}/users/9999`,
+                url: `${apiUrl}/users/9999`,
                 body: userData.newUserData, 
                 failOnStatusCode: false
             }).then((response) => {
@@ -157,12 +157,12 @@ describe('API Testing - QA Automation Labs | Users', () => {
     it('TC-09 - Should partially update an existing user', () => {
         cy.request({
             method: 'GET',
-            url: `${baseUrl}/users/2`
+            url: `${apiUrl}/users/2`
         }).then((getResponse) => {
         const originalUser = getResponse.body.data;
         cy.request({
             method: 'PATCH',
-            url: `${baseUrl}/users/2`,
+            url: `${apiUrl}/users/2`,
             body: {
                 lastName: 'QA Patch',
                 status: 'active'
@@ -183,7 +183,7 @@ describe('API Testing - QA Automation Labs | Users', () => {
     it('TC-10 - Should reject PATCH with invalid data', () => {
         cy.request({
             method: 'PATCH',
-            url: `${baseUrl}/users/2`,
+            url: `${apiUrl}/users/2`,
             body: {
                "email": "correo-invalido" 
             },
@@ -195,7 +195,7 @@ describe('API Testing - QA Automation Labs | Users', () => {
     it('TC-11 - Should delete an existing user', () => {
         cy.request({
             method: 'DELETE',
-            url: `${baseUrl}/users/2`
+            url: `${apiUrl}/users/2`
         }).then((response) => {
             expect(response.status).to.equal(204);
             expect(response.body).to.be.empty;
@@ -204,7 +204,7 @@ describe('API Testing - QA Automation Labs | Users', () => {
     it('TC-12 - Should return 404 when deleting a non-existent user', () => {
         cy.request({
             method: 'DELETE',
-            url: `${baseUrl}/users/9999`,
+            url: `${apiUrl}/users/9999`,
             failOnStatusCode: false
         }).then((response) =>{
             expect(response.body.error.code).to.equal('NOT_FOUND');
@@ -216,7 +216,7 @@ describe('API Testing - QA Automation Labs | Users', () => {
     it('TC-13 - Should validate API response headers', () => {
         cy.request({
             method: 'GET',
-            url: `${baseUrl}/users`
+            url: `${apiUrl}/users`
         }).then((response) => {
             expect(response.status).to.equal(200);
             expect(response.headers).to.be.an('object');
@@ -227,7 +227,7 @@ describe('API Testing - QA Automation Labs | Users', () => {
     it('TC-14 - Should validate API pagination', () => {
         cy.request({
             method: 'GET',
-            url: `${baseUrl}/users?page=2&pageSize=10`
+            url: `${apiUrl}/users?page=2&pageSize=10`
         }).then((response) => {
             expect(response.status).to.equal(200);
             expect(response.body.pagination.page).to.equal(2);
@@ -242,7 +242,7 @@ describe('API Testing - QA Automation Labs | Users', () => {
     it('TC-15 - Should validate API response time', () => {
         cy.request({
             method: 'GET',
-            url: `${baseUrl}/users`
+            url: `${apiUrl}/users`
         }).then((response) => {
             expect(response.status).to.equal(200);
 

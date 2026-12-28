@@ -28,9 +28,13 @@ jobs:
             - name: Run Cypress API tests
               run: npx cypress run --spec "cypress/e2e/api/miniProject.cy.js"
 
+            - name: Merge Mochawesome reports
+              if: always() && hashFiles('cypress/reports/mochawesome*.json') != ''
+              run: npx mochawesome-merge "cypress/reports/mochawesome*.json" > cypress/reports/merged-report.json
+
             - name: Generate HTML report
-              if: always()
-              run: npx marge cypress/reports/mochawesome.json --reportDir cypress/reports/html --reportFilename api-test-report
+              if: always() && hashFiles('cypress/reports/merged-report.json') != ''
+              run: npx marge cypress/reports/merged-report.json --reportDir cypress/reports/html --reportFilename api-test-report
             
             - name: Upload Mochawesome report
               if: always()
