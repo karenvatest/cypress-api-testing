@@ -26,6 +26,6 @@
 Cypress.Commands.add('getUsers', () =>{
     return cy.request({
         method: 'GET',
-        url: `${Cypress.config('baseUrl')}/users`
+        url: `${Cypress.expose('apiUrl')}/users`
     });
 });
